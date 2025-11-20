@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Face State Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <canvas id="timeline" class="timeline"></canvas>
+  <div id="app">
+    <div class="container">
+      <header>
+        <h1>Face State Detector</h1>
+        <p class="subtitle">Real-time expression analysis</p>
+      </header>
+
+      <div class="viewport">
+        <canvas id="output"></canvas>
+        <div id="ambient-glow" class="ambient-glow"></div>
+      </div>
+
+      <div class="ui-layer">
+        <div id="status-text" class="status-text">Focus</div>
+
+        <div class="stats-container">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-time">0m 0s</span>
+            <span class="stat-label">Focus Time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-score">100%</span>
+            <span class="stat-label">Score</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-distractions">0</span>
+            <span class="stat-label">Distractions</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-phone">0m 0s</span>
+            <span class="stat-label">Phone Time</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-absent">0m 0s</span>
+            <span class="stat-label">Absent Time</span>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="focus-graph" class="focus-graph"></canvas>
+
+      <button id="settings-toggle" class="settings-toggle">···</button>
+
+      <div id="settings-panel" class="settings-panel">
+        <div class="setting-item">
+          <label>Face Mesh</label>
+          <input type="checkbox" id="show-mesh">
+        </div>
+        <div class="setting-item">
+          <label>Timeline Duration</label>
+          <select id="timeline-duration" class="setting-select">
+            <option value="3600000">1 Hour</option>
+            <option value="7200000" selected>2 Hours</option>
+            <option value="14400000">4 Hours</option>
+            <option value="28800000">8 Hours</option>
+            <option value="86400000">24 Hours</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>Sensitivity</label>
+          <input type="range" min="0" max="100" value="50">
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

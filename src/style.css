@@ -1,0 +1,240 @@
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --accent-color: #ffffff;
+  --glow-color: rgba(255, 255, 255, 0);
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Video Container - The "Hero" */
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.8;
+  /* Slightly dimmed to let UI pop */
+  transition: opacity 0.5s ease;
+}
+
+/* Ambient Glow Overlay */
+.ambient-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at center, var(--glow-color) 0%, transparent 70%);
+  transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: screen;
+}
+
+/* Minimal UI Overlay */
+.ui-layer {
+  position: absolute;
+  bottom: 10%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.status-text {
+  font-size: 3rem;
+  font-weight: 200;
+  /* Thin */
+  letter-spacing: -0.02em;
+  opacity: 0.9;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.5s ease;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+/* Hidden/Minimal Settings */
+.settings-toggle {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 100;
+  transition: color 0.3s;
+}
+
+.settings-toggle:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.settings-panel {
+  position: absolute;
+  top: 80px;
+  right: 30px;
+  background: rgba(20, 20, 20, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 20px;
+  border-radius: 16px;
+  width: 200px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.setting-item {
+  margin-bottom: 15px;
+}
+
+.setting-item label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.setting-select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 5px;
+  border-radius: 4px;
+  font-family: var(--font-family);
+}
+
+.setting-select option {
+  background: #000;
+  color: white;
+}
+
+/* States */
+.state-focused {
+  --glow-color: rgba(0, 255, 157, 0.1);
+  /* Reduced opacity */
+}
+
+.state-distracted {
+  --glow-color: rgba(255, 59, 48, 0.15);
+  /* Reduced opacity */
+}
+
+.state-phone {
+  --glow-color: rgba(255, 204, 0, 0.3);
+  /* Yellow */
+}
+
+.state-absent {
+  --glow-color: rgba(128, 128, 128, 0.1);
+  /* Grey */
+}
+
+.state-nudge {
+  --glow-color: rgba(255, 149, 0, 0.4);
+  /* Orange Warning */
+  animation: pulse 2s infinite;
+}
+
+.state-alert {
+  --glow-color: rgba(255, 0, 0, 0.8);
+  animation: pulse 0.5s infinite alternate;
+}
+
+.state-blinking {
+  --glow-color: rgba(255, 255, 255, 0.15);
+  /* White */
+}
+
+.focus-graph {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.timeline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  /* Increased visibility */
+  background: rgba(255, 255, 255, 0.15);
+  /* Lighter background */
+  z-index: 9999;
+  /* Maximum z-index */
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
